@@ -32,7 +32,7 @@ struct RootView: View {
         .sheet(isPresented: $router.showInvite) { InviteSheet() }
         .sheet(isPresented: $auth.showSignIn) { SignInSheet() }
         .sheet(isPresented: $auth.showTerms) { TermsSheet() }
-        .sheet(item: Binding(get: { router.openPostID.map(PostRef.init) }, set: { router.openPostID = $0?.id })) { ref in
+        .sheet(item: Binding(get: { router.openPostID.map { PostRef(id: $0) } }, set: { router.openPostID = $0?.id })) { ref in
             NavigationStack { PostDetailView(postID: ref.id) }
         }
         .alert(language.t("提示", "Notice"), isPresented: Binding(get: { auth.lastError != nil }, set: { if !$0 { auth.lastError = nil } })) {
