@@ -14,6 +14,32 @@ function appleToken(privateKey, kid, claims) {
   return `${head}.${body}.${sig}`;
 }
 
+test("Google sign-in (Android): valid tokens sign in; wrong audience, issuer or unconfigured server fail", async t => {
+  resetAppleKeyCache();
+  const { publicKey, privateKey } = generateKeyPairSync("rsa", { modulusLength: 2048 });
+  const jwk = { ...publicKey.export({ format: "jwk" }), kid: "g1", alg: "RS256", use: "sig" };
+  const h = harness(t);
+  const claims = { iss: "https://accounts.google.com", aud: "web-client.apps.googleusercontent.com", sub: "google-user-1",
+    given_name: "小麦", exp: Math.floor(h.now / 1000) + 600 };
+  const off = await h.api("POST", "/api/auth/google", { body: { idToken: appleToken(privateKey, "g1", claims) } });
+  assert.equal(off.status, 503);
+  h.env.GOOGLE_CLIENT_IDS = "web-client.apps.googleusercontent.com";
+  h.env.googleKeys = [jwk];
+  const first = await h.api("POST", "/api/auth/google", { body: { idToken: appleToken(privateKey, "g1", claims) } });
+  assert.equal(first.status, 200, JSON.stringify(first.data));
+  const again = await h.api("POST", "/api/auth/google", { body: { idToken: appleToken(privateKey, "g1", claims) } });
+  assert.equal(again.data.userId, first.data.userId);
+  assert.equal((await h.api("GET", "/api/me", { token: first.data.token })).data.nickname, "小麦");
+  const wrongAud = await h.api("POST", "/api/auth/google", { body: { idToken: appleToken(privateKey, "g1", { ...claims, aud: "other" }) } });
+  assert.equal(wrongAud.status, 401);
+  const appleIssuer = await h.api("POST", "/api/auth/google", { body: { idToken: appleToken(privateKey, "g1", { ...claims, iss: "https://appleid.apple.com" }) } });
+  assert.equal(appleIssuer.status, 401);
+  const deleted = await h.api("DELETE", "/api/me", { token: first.data.token });
+  assert.equal(deleted.status, 200, JSON.stringify(deleted.data));
+  const fresh = await h.api("POST", "/api/auth/google", { body: { idToken: appleToken(privateKey, "g1", claims) } });
+  assert.notEqual(fresh.data.userId, first.data.userId);
+});
+
 test("Sign in with Apple: valid tokens create one account per Apple user; forged ones fail", async t => {
   resetAppleKeyCache();
   const { publicKey, privateKey } = generateKeyPairSync("rsa", { modulusLength: 2048 });

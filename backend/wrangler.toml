@@ -20,6 +20,7 @@ crons = ["*/5 * * * *"]
 
 [vars]
 APPLE_BUNDLE_ID = "com.foodbudies.app"        # must match the iOS bundle identifier
+GOOGLE_CLIENT_IDS = ""                         # Android: Google OAuth *Web* client ID(s), comma separated
 APPLE_TEAM_ID = "REPLACE_WITH_TEAM_ID"         # for Universal Links
 ADMIN_IDS = ""                                 # comma-separated user IDs that may post arrival notices and moderate
 SUPPORT_EMAIL = "support@example.com"

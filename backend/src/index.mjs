@@ -1,6 +1,6 @@
 // FoodBudies API — Cloudflare Worker entry point.
 import { HttpError, db, error, json, readJson } from "./http.mjs";
-import { authenticate, signInForDevelopment, signInWithApple, signOut } from "./auth.mjs";
+import { authenticate, signInForDevelopment, signInWithApple, signInWithGoogle, signOut } from "./auth.mjs";
 import { getRun, publicRunInfo, settleDue, withdraw } from "./runs.mjs";
 import { completeCheckout, createCheckout, processRefunds, stripeWebhook } from "./stripe.mjs";
 import { activity, deleteAccount, me, setAvatar, updateMe } from "./profile.mjs";
@@ -36,6 +36,7 @@ async function route(request, env, ctx) {
   // Unauthenticated API
   if (path === "/api/config") return json(publicRunInfo());
   if (path === "/api/auth/apple") { allow(method, "POST"); return signInWithApple(request, env, database, env.fetchImpl || fetch); }
+  if (path === "/api/auth/google") { allow(method, "POST"); return signInWithGoogle(request, env, database, env.fetchImpl || fetch); }
   if (path === "/api/auth/dev") { allow(method, "POST"); return signInForDevelopment(request, env, database); }
   if (path === "/api/stripe/webhook") { allow(method, "POST"); return stripeWebhook(request, env, database); }
 

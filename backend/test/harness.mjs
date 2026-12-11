@@ -62,6 +62,8 @@ export function harness(t, { start = "2026-12-11T14:00:00Z", env: extraEnv = {} 
       stripe.refunds.push(result);
     } else if (u.hostname === "appleid.apple.com") {
       return Response.json({ keys: env.appleKeys || [] });
+    } else if (u.hostname === "www.googleapis.com") {
+      return Response.json({ keys: env.googleKeys || [] });
     } else {
       return Response.json({ error: { code: "unknown" } }, { status: 404 });
     }

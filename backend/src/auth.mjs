@@ -1,24 +1,27 @@
 import { HttpError, base64UrlToBytes, bytesToBase64Url, json, readJson, sha256Hex } from "./http.mjs";
 
 const SESSION_DAYS = 90;
-const APPLE_ISSUER = "https://appleid.apple.com";
-const APPLE_KEYS_URL = "https://appleid.apple.com/auth/keys";
-let appleKeys = null; // { fetchedAt, keys }
+const PROVIDERS = {
+  apple: { keysUrl: "https://appleid.apple.com/auth/keys", issuers: ["https://appleid.apple.com"], unavailable: "apple_unavailable" },
+  google: { keysUrl: "https://www.googleapis.com/oauth2/v3/certs", issuers: ["https://accounts.google.com", "accounts.google.com"], unavailable: "google_unavailable" }
+};
+const keyCache = {}; // provider -> { fetchedAt, keys }
 
-async function appleKey(kid, fetchImpl) {
-  const fresh = appleKeys && Date.now() - appleKeys.fetchedAt < 3600_000;
-  if (!fresh || !appleKeys.keys.some(k => k.kid === kid)) {
-    const response = await fetchImpl(APPLE_KEYS_URL);
-    if (!response.ok) throw new HttpError("apple_unavailable", 503);
-    appleKeys = { fetchedAt: Date.now(), keys: (await response.json()).keys || [] };
+async function providerKey(provider, kid, fetchImpl) {
+  const cached = keyCache[provider];
+  const fresh = cached && Date.now() - cached.fetchedAt < 3600_000;
+  if (!fresh || !cached.keys.some(k => k.kid === kid)) {
+    const response = await fetchImpl(PROVIDERS[provider].keysUrl);
+    if (!response.ok) throw new HttpError(PROVIDERS[provider].unavailable, 503);
+    keyCache[provider] = { fetchedAt: Date.now(), keys: (await response.json()).keys || [] };
   }
-  return appleKeys.keys.find(k => k.kid === kid) || null;
+  return keyCache[provider].keys.find(k => k.kid === kid) || null;
 }
 
-export function resetAppleKeyCache() { appleKeys = null; }
+export function resetAppleKeyCache() { for (const k of Object.keys(keyCache)) delete keyCache[k]; }
 
-// Verifies the identity token the iOS app receives from Sign in with Apple.
-export async function verifyAppleToken(token, audience, fetchImpl = fetch) {
+// Verifies an RS256 identity token from Sign in with Apple (iOS) or Google (Android).
+export async function verifyIdentityToken(provider, token, audience, fetchImpl = fetch) {
   const parts = typeof token === "string" ? token.split(".") : [];
   if (parts.length !== 3) throw new HttpError("invalid_token", 401);
   let header, claims;
@@ -27,7 +30,7 @@ export async function verifyAppleToken(token, audience, fetchImpl = fetch) {
     claims = JSON.parse(new TextDecoder().decode(base64UrlToBytes(parts[1])));
   } catch { throw new HttpError("invalid_token", 401); }
   if (header.alg !== "RS256" || typeof header.kid !== "string") throw new HttpError("invalid_token", 401);
-  const jwk = await appleKey(header.kid, fetchImpl);
+  const jwk = await providerKey(provider, header.kid, fetchImpl);
   if (!jwk) throw new HttpError("invalid_token", 401);
   const key = await crypto.subtle.importKey("jwk", { kty: jwk.kty, n: jwk.n, e: jwk.e, alg: "RS256", ext: true },
     { name: "RSASSA-PKCS1-v1_5", hash: "SHA-256" }, false, ["verify"]);
@@ -36,10 +39,13 @@ export async function verifyAppleToken(token, audience, fetchImpl = fetch) {
   if (!valid) throw new HttpError("invalid_token", 401);
   const now = Math.floor(Date.now() / 1000);
   const audiences = String(audience || "").split(",").map(v => v.trim()).filter(Boolean);
-  if (claims.iss !== APPLE_ISSUER || !audiences.includes(claims.aud) || !(claims.exp > now) || typeof claims.sub !== "string")
+  if (!PROVIDERS[provider].issuers.includes(claims.iss) || !audiences.includes(claims.aud) || !(claims.exp > now) ||
+      typeof claims.sub !== "string")
     throw new HttpError("invalid_token", 401);
   return claims;
 }
+
+export const verifyAppleToken = (token, audience, fetchImpl = fetch) => verifyIdentityToken("apple", token, audience, fetchImpl);
 
 async function createSession(database, userId) {
   const bytes = crypto.getRandomValues(new Uint8Array(32));
@@ -76,6 +82,16 @@ export async function signInWithApple(request, env, database, fetchImpl = fetch)
 }
 
 // Local development and automated tests only. Disabled unless DEV_LOGIN is "1".
+// Android: the app gets a Google ID token from Credential Manager, issued to the web client ID.
+export async function signInWithGoogle(request, env, database, fetchImpl = fetch) {
+  const input = await readJson(request);
+  if (!env.GOOGLE_CLIENT_IDS) throw new HttpError("google_unavailable", 503);
+  const claims = await verifyIdentityToken("google", input?.idToken, env.GOOGLE_CLIENT_IDS, fetchImpl);
+  const name = cleanName(input?.fullName) || cleanName(claims.given_name) || cleanName(claims.name);
+  const userId = await upsertUser(database, "google_sub", claims.sub, name);
+  return json({ token: await createSession(database, userId), userId });
+}
+
 export async function signInForDevelopment(request, env, database) {
   if (env.DEV_LOGIN !== "1") throw new HttpError("not_found", 404);
   const input = await readJson(request);

@@ -86,7 +86,7 @@ export async function deleteAccount(env, database, userId) {
     database.prepare(`UPDATE post_items SET photo_key = NULL, name = '' WHERE post_id IN (SELECT id FROM posts WHERE author_id = ?1)`).bind(userId),
     database.prepare(`UPDATE comments SET removed_at = ?2, body = '' WHERE author_id = ?1`).bind(userId, now),
     database.prepare(`UPDATE hall_entries SET removed_at = ?2, body = '', photo = NULL WHERE actor_id = ?1`).bind(userId, now),
-    database.prepare(`UPDATE users SET deleted_at = ?2, apple_sub = NULL, dev_login = NULL, nickname = '', avatar_key = NULL
+    database.prepare(`UPDATE users SET deleted_at = ?2, apple_sub = NULL, google_sub = NULL, dev_login = NULL, nickname = '', avatar_key = NULL
       WHERE id = ?1`).bind(userId, now)
   ]);
   await deletePhotos(env, [user?.avatar_key, ...photos.map(p => p.photo_key)]);
