@@ -33,15 +33,22 @@ jobs:
       - name: Signing key
         env:
           KEYSTORE_BASE64: ${{ secrets.FB_KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.FB_KEYSTORE_PASSWORD }}
         run: |
           if [ -z "$KEYSTORE_BASE64" ]; then echo "::error::FB_KEYSTORE_BASE64 secret is missing"; exit 1; fi
-          echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/release.p12"
+          printf '%s' "$KEYSTORE_BASE64" | tr -d ' \r\n\t' | base64 -d > "$RUNNER_TEMP/release.p12"
+          # Pasted secrets often carry stray spaces or line breaks; the real password has none.
+          PASSWORD=$(printf '%s' "$KEYSTORE_PASSWORD" | tr -d ' \r\n\t')
+          echo "::add-mask::$PASSWORD"
+          echo "Password length: ${#PASSWORD} (expected 32)"
+          echo "FB_KEYSTORE_PASSWORD=$PASSWORD" >> "$GITHUB_ENV"
+          echo "FB_KEY_PASSWORD=$PASSWORD" >> "$GITHUB_ENV"
+          keytool -list -keystore "$RUNNER_TEMP/release.p12" -storetype PKCS12 -storepass "$PASSWORD" | grep -i "PrivateKeyEntry" \
+            || { echo "::error::The signing key could not be opened with FB_KEYSTORE_PASSWORD. Re-paste both secrets."; exit 1; }
 
       - name: Build release APK
         env:
           FB_KEYSTORE_PATH: ${{ runner.temp }}/release.p12
-          FB_KEYSTORE_PASSWORD: ${{ secrets.FB_KEYSTORE_PASSWORD }}
-          FB_KEY_PASSWORD: ${{ secrets.FB_KEYSTORE_PASSWORD }}
           FB_KEY_ALIAS: foodbudies
           FB_GOOGLE_WEB_CLIENT_ID: ${{ vars.FB_GOOGLE_WEB_CLIENT_ID }}
           FB_VERSION_CODE: ${{ github.run_number }}
