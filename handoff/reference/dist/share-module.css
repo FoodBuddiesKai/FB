@@ -1,0 +1,20 @@
+.invite-sheet {display:grid;gap:16px}
+.invite-link {display:flex;align-items:stretch;gap:8px}
+.invite-url {flex:1;min-width:0;width:0;background:var(--sheet);border:1px solid var(--rule);border-radius:8px;padding:9px 11px;font:inherit;font-size:14px;color:var(--mute);text-overflow:ellipsis}
+.invite-primary,.invite-secondary {border:0;border-radius:8px;min-height:42px;padding:9px 14px;font:inherit;font-size:14px;font-weight:700;text-align:center;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+.invite-primary {background:var(--tomato);color:#fff9ea}
+.invite-primary:hover {background:var(--deep)}
+.invite-secondary {background:var(--sheet);border:1px solid var(--rule);color:var(--ink)}
+.invite-grid {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px 3px}
+.invite-tile {background:transparent;border:0;border-radius:8px;color:var(--ink);font:inherit;cursor:pointer;text-decoration:none;display:flex;align-items:center;flex-direction:column;justify-content:center;gap:5px;min-width:0;min-height:66px;padding:5px 0}
+.invite-tile:hover,.invite-tile:focus-visible {background:#f5ead4}
+.invite-tile svg {width:36px;height:36px;display:block}
+.invite-tile span {font-size:clamp(11px,2.7vw,13px);font-weight:650;line-height:1.2}
+.invite-panel {display:grid;gap:12px}
+.invite-panel-head {display:flex;align-items:center;justify-content:space-between}
+.invite-panel h3 {margin:0;font-size:18px}
+.invite-panel p,.invite-feedback {margin:0;color:var(--mute);font-size:14px}
+.invite-panel p {line-height:1.5}
+.invite-back {background:transparent;color:var(--deep);border:0;font:inherit;padding:7px 4px;cursor:pointer}
+.invite-qr {justify-self:center;width:min(210px,85%);height:auto;image-rendering:pixelated}
+.invite-feedback:empty,.invite-sheet [hidden] {display:none}

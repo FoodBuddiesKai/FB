@@ -1,0 +1,143 @@
+#communityContent {
+  color:var(--ink);
+  overflow-wrap:anywhere;
+  scrollbar-width:thin;
+  scrollbar-color:var(--rule) transparent;
+}
+.community-bar,.community-filters,.community-form-actions,.community-post-meta,.community-file-selection {
+  display:flex; align-items:center; gap:8px;
+}
+.community-bar { justify-content:space-between; flex-wrap:wrap; margin-bottom:12px; }
+.community-filters { gap:2px; padding:2px; border:1px solid var(--rule); border-radius:22px; }
+.community-filter,.community-write,.community-quiet,.community-send,.community-submit,.community-more,.community-dish,.community-comments-toggle {
+  border:0; background:transparent; font:650 14px/1.25 var(--sans); color:var(--mute); padding:5px 7px; min-height:32px;
+}
+.community-filter { padding:5px 10px; border-radius:20px; }
+.community-filter[aria-pressed="true"] { background:#f2dfbe; color:#52381f; }
+.community-write,.community-submit,.community-send { background:var(--tomato); color:var(--sheet); border-radius:7px; padding:7px 11px; }
+.community-write::before { content:'＋'; margin-right:1px; }
+.community-empty { padding:21px 0 22px; border-block:1px dashed var(--rule); text-align:center; color:var(--mute); font-size:14px; }
+.community-scope,.community-meta,.community-status:not(:empty) { font-size:13px; line-height:1.5; color:var(--mute); }
+.community-scope { margin-top:10px; }
+.community-status:not(:empty) { padding-top:6px; color:var(--deep); }
+.community-status:empty,.community-scope:empty { display:none; }
+.community-scope:has(+.community-status:not(:empty)) { display:inline-block; margin-right:10px; }
+.community-scope + .community-status:not(:empty) { display:inline-block; }
+.community-post { min-width:0; padding:11px 0; border-top:1px dashed var(--rule); }
+.community-post-meta { color:var(--mute); flex-wrap:wrap; gap:4px 7px; }
+.community-post-meta>b { font-size:14px; color:var(--ink); }
+.community-price { margin-left:auto; color:var(--tomato); font:750 16px/1.3 var(--sans); }
+.community-post-text { margin:6px 0 4px; font-size:15px; white-space:pre-wrap; }
+.community-dish { padding:4px 9px; background:#fbebcb; color:#674529; border-radius:6px; text-align:left; }
+.community-dish:hover,.community-dish:focus-visible { text-decoration:underline; }
+.community-comments-toggle { display:block; margin-top:3px; padding-inline:0; }
+.community-thread { margin:2px 0 2px; padding:0 0 0 10px; border-left:2px solid var(--rule); }
+.community-comments { margin:0; padding:0; list-style:none; }
+.community-comments li { padding:4px 0; font-size:14px; white-space:pre-wrap; }
+.community-comments b { color:var(--deep); }
+.community-comment-form { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:5px; padding:4px 0; }
+.community-comment-form .community-status { grid-column:1/-1; }
+.community-input { display:block; width:100%; min-width:0; max-width:100%; min-height:38px; padding:6px 8px; border:1px solid #bdad94; border-radius:6px; color:var(--ink); background:var(--sheet); font:normal 16px/1.45 var(--sans); }
+.community-input::placeholder { color:var(--mute); opacity:1; }
+textarea.community-input { resize:vertical; }
+.community-compose { display:grid; gap:7px; margin-bottom:12px; }
+.community-attachment { position:relative; display:inline-flex; align-items:center; justify-self:start; overflow:hidden; cursor:pointer; padding:5px 2px; color:var(--deep); font-size:14px; font-weight:650; }
+.community-attachment input { position:absolute; inset:0; width:100%; height:100%; opacity:0; cursor:pointer; }
+.community-file-selection { min-width:0; justify-content:space-between; padding:0 2px; }
+.community-file-selection span { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:13px; }
+.community-quiet { font-weight:500; }
+.community-form-actions { justify-content:flex-end; }
+.community-more { display:block; margin:4px auto 0; text-decoration:underline; }
+.community-media-box { display:grid; place-items:center; min-height:40px; margin:7px 0; border-radius:8px; background:#efe6d3; overflow:hidden; }
+.community-media { display:block; width:100%; max-height:270px; object-fit:contain; }
+#communityContent :is(button,select,input,textarea):focus-visible,.community-attachment:focus-within { outline:2px solid var(--deep); outline-offset:2px; }
+@media(pointer:coarse) {
+  .community-filter,.community-write,.community-quiet,.community-send,.community-submit,.community-more,.community-dish,.community-comments-toggle,.community-input,.community-attachment { min-height:44px; }
+}
+
+/* Each market item owns its own name, price and optional photo. */
+.market-edit-list { display:grid; gap:9px; }
+.market-edit-row { border:1px solid var(--rule); padding:9px 10px 5px; border-radius:10px; min-width:0; margin:0; background:var(--sheet) var(--grain); }
+.market-edit-row legend.visually-hidden { position:absolute; width:1px; height:1px; padding:0; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+.market-edit-fields { display:grid; grid-template-columns:minmax(0,1fr) minmax(70px,30%); gap:8px; }
+.market-field { display:grid; min-width:0; gap:3px; color:var(--mute); font:650 12px/1.35 var(--sans); }
+.market-field input { min-height:40px; background:#fffcf3; }
+.market-field input[aria-invalid="true"] { border-color:var(--tomato); }
+.market-edit-tools,.market-add-tools,.market-detail-top,.market-preview-item,.market-comment-target { display:flex; align-items:center; flex-wrap:wrap; gap:3px 8px; }
+.market-picker, .market-add-row, .market-open, .market-back, .market-ask { position:relative; display:inline-flex; align-items:center; justify-content:center; min-height:40px; padding:5px 8px; cursor:pointer; color:var(--deep); font:700 14px/1.3 var(--sans); border:0; background:transparent; border-radius:6px; }
+.market-picker { overflow:hidden; }
+.market-picker input { position:absolute; inset:0; width:100%; height:100%; opacity:0; cursor:pointer; }
+.market-picker:focus-within { outline:2px solid var(--deep); outline-offset:1px; }
+.market-edit-tools .market-picker, .market-edit-tools .community-quiet { padding-inline:2px; min-height:40px; }
+.market-edit-tools .community-quiet { font-size:13px; }
+.market-remove-row { margin-left:auto; }
+.market-add-tools { justify-content:space-between; align-items:center; }
+.market-add-row { padding-inline:8px; border:1px dashed var(--rule); }
+.market-edit-photo { display:block; width:64px; height:64px; object-fit:cover; border-radius:7px; margin-top:8px; }
+.market-preview { margin-top:7px; }
+.market-preview-item { flex-wrap:nowrap; align-items:baseline; justify-content:space-between; padding:4px 0; }
+.market-preview-item :is(b,h4) { min-width:0; margin:0; overflow-wrap:anywhere; font-size:16px; }
+.market-preview-item .community-price { flex:none; white-space:nowrap; }
+.market-open,.market-back,.market-ask { padding-inline:0; }
+.market-open::after { content:'›'; padding-left:6px; }
+.market-detail-top { flex-wrap:nowrap; justify-content:space-between; border-bottom:1px solid var(--rule); }
+.market-detail-top h3 { font-size:16px; margin:0; }
+.market-detail-item { padding:8px 0; border-bottom:1px dashed var(--rule); }
+.market-detail-photo { max-width:100%; margin:5px 0; font-size:13px; color:var(--mute); }
+.market-detail-photo img { display:block; max-width:100%; max-height:195px; border-radius:8px; object-fit:contain; }
+.market-comment-target { grid-column:1/-1; font-size:13px; color:var(--deep); }
+.market-comment-item { font-weight:650; color:var(--deep); }
+@media(pointer:coarse){.market-picker,.market-add-row,.market-open,.market-back,.market-ask,.market-edit-tools :is(.market-picker,.community-quiet){min-height:44px;}}
+
+.market-detail-photo[aria-busy="true"] { min-height:84px; border-radius:8px; background:#f1e9d9; }
+.market-detail-top { position:sticky; top:0; z-index:1; min-height:44px; background:var(--sheet) var(--grain); }
+
+/* Chat has one input pinned below the scrolling feed. The marketplace keeps its item composer. */
+.app-frame.chat-quick-active #cartBar { display:none; }
+.chat-quick-compose { flex:none; width:100%; padding:7px var(--inset) max(9px,env(safe-area-inset-bottom)); border-top:1px solid var(--rule); background:var(--sheet) var(--grain); background-size:var(--grain-size); }
+.chat-quick-line { display:flex; align-items:flex-end; gap:2px; }
+.chat-quick-field { flex:1; min-width:0; position:relative; }
+.chat-quick-input,.chat-quick-hold { box-sizing:border-box; display:block; min-width:0; width:100%; height:44px; padding:9px 12px; border-radius:15px; border:1px solid #cdbd9f; background:#fffaf0; color:var(--ink); font:400 16px/24px var(--sans); }
+.chat-quick-input { resize:none; overflow-y:auto; }
+.chat-quick-input::placeholder { color:#796951; opacity:1; }
+.chat-quick-hold { touch-action:none; user-select:none; -webkit-user-select:none; -webkit-touch-callout:none; font-size:14px; font-weight:650; padding-inline:4px; white-space:nowrap; }
+.chat-quick-hold[aria-pressed="true"] { background:#efe1ca; }
+.chat-quick-field.has-draft :is(.chat-quick-input,.chat-quick-hold) { padding-inline-end:40px; }
+.chat-quick-tool,.chat-quick-send { flex:none; display:grid; place-items:center; padding:0; width:44px; height:44px; border:0; background:transparent; color:var(--ink); border-radius:12px; }
+.chat-quick-tool svg { width:26px; height:26px; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }
+.chat-quick-tool[aria-expanded="true"] { background:#f2e6d1; }
+.chat-quick-send { position:absolute; right:0; bottom:0; color:#fff9e9; font:700 21px/1 var(--sans); isolation:isolate; }
+.chat-quick-send::before { content:''; position:absolute; z-index:-1; width:29px; height:29px; border-radius:50%; background:var(--tomato); }
+.chat-quick-tray { display:flex; gap:0; align-items:center; justify-content:space-evenly; padding:4px; border:1px solid var(--rule); background:#fff9ed; border-radius:13px; width:max-content; max-width:100%; margin:0 0 5px auto; }
+.chat-quick-choice,.chat-photo-option { min-width:44px; min-height:44px; border:0; color:var(--ink); background:transparent; border-radius:9px; display:grid; place-items:center; }
+.chat-quick-choice { font-size:22px; }
+.chat-photo-option { position:relative; padding:0 13px; overflow:hidden; cursor:pointer; font-size:15px; }
+.chat-photo-option :is(input,select) { position:absolute; inset:0; width:100%; height:100%; opacity:0; cursor:pointer; }
+.chat-quick-remove,.chat-quick-unlink { flex:none; display:inline-grid; place-items:center; padding:0; border:1px solid #b8a789; line-height:1; border-radius:50%; background:var(--sheet); color:var(--ink); }
+.chat-quick-preview { position:relative; width:max-content; max-width:100%; margin:0 0 5px; padding:5px 15px 0 0; }
+.chat-quick-preview :is(img,video){ display:block; width:58px; height:53px; object-fit:cover; border:1px solid var(--rule); border-radius:8px; }
+.chat-quick-remove { position:absolute; top:0; right:0; width:32px; min-height:32px; height:32px; background:var(--sheet); font:600 19px/1 var(--sans); }
+.chat-quick-product { display:flex; align-items:center; gap:4px; margin:0 0 3px; color:var(--mute); font:600 13px/1.35 var(--sans); }
+.chat-quick-unlink { width:29px; min-height:29px; height:29px; }
+.chat-quick-compose .community-status:not(:empty) { margin:0 0 4px; padding:0; }
+.chat-quick-compose :is(button,textarea):focus-visible,.chat-photo-option:focus-within { outline:2px solid var(--deep); outline-offset:2px; }
+
+/* The marketplace owns its bottom action. Detail and edit screens use their own controls. */
+.app-frame.market-active #cartBar { display:none; }
+.market-publish-bar { flex:none; padding:7px var(--inset) max(9px,env(safe-area-inset-bottom)); border-top:1px solid var(--rule); background:var(--sheet) var(--grain); background-size:var(--grain-size); }
+.market-publish-bar:has(>button[hidden]) { display:none; }
+.app-frame .market-publish-bar .market-post-cta { display:flex; align-items:center; justify-content:center; gap:7px; width:100%; min-height:46px; margin:0; padding:9px 14px; border:0; border-radius:12px; background:var(--tomato); color:#fff9ea; font:750 17px/1.3 var(--sans); }
+.app-frame .market-publish-bar .market-post-cta::before { content:none; }
+.market-post-cta [aria-hidden] { font:600 22px/1 var(--sans); }
+
+.community-identity { display:inline-flex; align-items:center; gap:6px; vertical-align:middle; font-size:14px; color:var(--ink); }
+.community-identity .avatar { display:inline-grid; place-items:center; width:26px; height:26px; flex:none; overflow:hidden; border-radius:50%; color:#6b4d25; background:#f3dc99; font-weight:750; }
+.community-identity .avatar { grid-template:100% / 100%; }
+.community-identity .avatar img { display:block; width:100%; height:100%; object-fit:cover; }
+.community-comments .community-identity .avatar { width:19px; height:19px; font-size:11px; }
+.community-post-actions { display:flex; align-items:center; gap:10px; }
+.community-post-actions .community-comments-toggle { margin:0; }
+.community-like { display:inline-flex; align-items:center; justify-content:center; gap:4px; min-width:44px; min-height:44px; padding:0 6px; border:0; background:transparent; color:var(--mute); font:600 13px/1 var(--sans); }
+.community-heart { font-size:22px; line-height:1; }
+.community-like[aria-pressed="true"] { color:var(--tomato); }
+.community-like[aria-busy="true"] { opacity:.65; }

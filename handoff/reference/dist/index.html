@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#faf4e6"><title>饭搭子 · 一起拼配送</title>
+<link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="catalog.css"><link rel="stylesheet" href="share-module.css"><link rel="stylesheet" href="run.css">
+<link rel="stylesheet" href="community-shell.css"><link rel="stylesheet" href="community-content.css"><link rel="stylesheet" href="native-shell.css"><link rel="stylesheet" href="reminder-hall.css"><link rel="stylesheet" href="locale.css"><link rel="stylesheet" href="bao-profile.css">
+<script src="schedule.js" defer></script><script src="pricing.js" defer></script><script src="menu-data.js" defer></script><script src="catalog.js" defer></script><script src="assets/pool-qr.js" defer></script><script src="share-module.js" defer></script><script src="demo-wallet.js" defer></script><script src="miner-chat.js" defer></script><script src="app.js" defer></script>
+<script src="chat-viewport.js" defer></script><script src="reminder-hall.js" defer></script><script src="community-store.js" defer></script><script src="chat-speech.js" defer></script><script src="community.js" defer></script><script src="locale.js" defer></script><script src="bao-profile.js" defer></script>
+</head><body>
+<div class="app-frame"><header class="native-top"><div class="wrap headin">
+  <button type="button" data-nav="home" class="brand" aria-label="返回搭">
+    <img class="brand-print" src="assets/foodbudies-wordmark.svg" width="395" height="227" alt="">
+  </button>
+  <button type="button" id="fb-language" aria-label="切换至 English"><span class="language-globe" aria-hidden="true"></span><span data-language-target aria-hidden="true">EN</span></button>
+</div></header>
+<main class="app-main">
+<section class="run-hero" aria-labelledby="cutoffLabel">
+<div class="run-faces">
+  <div class="run-clock" title="明尼苏达当地时间">
+    <div class="clock-reading"><span id="cutoffPrefix">倒计时</span><strong id="cutoffClock" role="timer" aria-live="off" aria-label="距离截单">--:--:--</strong></div>
+    <h1 class="clock-caption" id="cutoffLabel">上午 9 点截单</h1>
+  </div>
+</div>
+<div class="mine-map" id="mineMap">
+  <div class="ride" id="ride" role="group" aria-label="每 5 人一面旗，10 人起送">
+    <div class="ride-fill" id="rideFill"></div>
+    <div class="ride-traveler" id="traveler"><button type="button" class="miner-button" id="minerButton" aria-label="搭搭，查看拼餐人数和配送费" aria-expanded="false" aria-controls="minerTip"></button><span class="miner-sprite" id="minerSprite" aria-hidden="true">
+      <img src="assets/miner.png" alt="" class="miner-cart"><img src="assets/miner.png" alt="" class="miner-head" id="minerHead"><span class="miner-lamp"></span>
+    </span></div>
+  </div>
+  <ol class="stations" id="stations" aria-label="沿途人数与人均配送费"></ol>
+  <template id="stationTemplate">
+    <li class="station" data-reached="false">
+      <span class="mast" aria-hidden="true"><span class="flag-hoist"><span class="flag-cloth"></span></span></span>
+      <span class="station-label" aria-hidden="true"><b></b><small></small></span>
+    </li>
+  </template>
+</div>
+<div id="minerTip" class="miner-tip" translate="no" hidden>
+  <button id="minerAsk" type="button" aria-controls="minerChat"><span id="minerAskLabel">问一句 ›</span><span id="minerTipText" role="status" aria-live="polite" aria-atomic="true"></span></button>
+  <button id="minerNudge" type="button" aria-controls="minerChat" hidden>和搭搭聊聊？</button><button id="minerNudgeClose" type="button" aria-label="收起" hidden>×</button>
+</div>
+<div class="hero-actions"><button class="invite" data-action="share" id="heroInvite"><span aria-hidden="true">＋</span> 邀请饭搭子</button></div>
+</section>
+<nav class="page-tabs" aria-label="主要页面"><button data-nav="home" id="returnMeals" class="active">搭</button><button data-nav="community">社区</button><button data-nav="meals">我的搭饭</button></nav>
+<div id="appScroll" class="app-scroll"><section id="home" aria-label="菜单"><section id="catalog" aria-label="餐品和饮品"></section></section>
+<details class="community-dock" id="communityDock" data-run="umn-afternoon" hidden><summary hidden>社区</summary><div id="communityContent" role="region" aria-label="社区"></div></details>
+<section id="myMeals" hidden aria-label="我的搭饭">
+  <nav class="my-meals-tabs" aria-label="我的搭饭栏目">
+    <button type="button" data-nav="alerts" id="remindersTab" aria-controls="reminderHall">提醒大厅</button>
+    <button type="button" data-nav="order" id="ordersTab" aria-controls="order">订单</button>
+    <button type="button" data-nav="settings" id="settingsTab" aria-controls="profileSettings">个人设置</button>
+  </nav>
+  <section id="reminderHall" aria-labelledby="remindersTab" hidden></section>
+  <section id="order" aria-labelledby="ordersTab" hidden>
+    <section id="walletCard" class="wallet-card" aria-labelledby="walletTitle">
+      <div class="wallet-summary"><h2 id="walletTitle">饭搭子余额</h2><strong id="walletBalance" data-wallet-balance>—</strong></div>
+      <details class="wallet-history" id="walletHistory"><summary>余额明细</summary><div id="walletEntries"></div></details>
+    </section>
+    <div id="orderReceipt"></div>
+  </section>
+  <section id="profileSettings" aria-labelledby="settingsTab" translate="no" hidden></section>
+</section>
+<footer><button type="button" data-action="demo" id="modeText">演示设置</button></footer></div>
+<aside id="cartBar" class="ticket" aria-label="拼单小票">
+  <details class="receipt-details" id="receiptDetails">
+    <summary aria-labelledby="totalPrice receiptName"><strong id="totalPrice">—</strong><span aria-hidden="true" class="receipt-chevron"></span><span id="receiptName" class="receipt-sr">购物清单</span></summary>
+    <div class="receipt-lines">
+      <div class="runlabel"><strong>取餐点</strong><button class="linkbtn" data-action="stops" id="stopBtn">更换</button></div>
+      <p id="stopText"></p><p class="mutedlabel" id="stopTime"></p><div class="cartlines" id="cartLines"></div>
+      <div class="moneyline"><span>餐品小计</span><b id="foodPrice"></b></div>
+      <div class="moneyline"><span id="feeLabel">配送</span><b id="feePrice"></b></div>
+    </div>
+  </details>
+  <div class="receipt-caption"><button id="prepayInfo" type="button" data-action="pricing" aria-label="预付怎么算" aria-haspopup="dialog" aria-controls="dialog">预付</button><span hidden id="totalLabel"></span></div>
+  <button class="primary" data-action="checkout" id="homeCta">去预付</button>
+</aside>
+<section id="minerChat" class="miner-chat" role="dialog" aria-labelledby="minerChatTitle" translate="no" hidden>
+  <header><strong id="minerChatTitle">问搭搭</strong><button id="minerChatClose" type="button" aria-label="关闭">×</button></header>
+  <div id="minerThread" class="miner-thread" role="log" aria-live="polite" aria-relevant="additions text" hidden></div>
+  <div class="miner-topics"><button type="button" data-miner-topic="fee">配送费</button><button type="button" data-miner-topic="cutoff">几点截单</button><button type="button" data-miner-topic="refund">差额退到哪</button></div>
+  <form id="minerChatForm"><input type="text" id="minerQuestion" maxlength="240" autocomplete="off" enterkeyhint="send" aria-label="问搭搭" placeholder="问一句…"><button type="submit" id="minerChatSend" aria-label="发送" disabled>↑</button></form>
+</section></main></div>
+<template id="prepayRules">
+  <div class="prepay-rules">
+    <p>餐品按菜单价。每人先付 $5 配送费。</p>
+    <p>满 10 人起送。截单后，整趟 $50 配送费由最终人数平摊。</p>
+    <p>多收的配送费自动退到饭搭子余额，下次拼餐可抵扣。</p>
+    <div class="prepay-example"><b>若截单时共 25 人</b><strong>$50 ÷ 25 = $2 / 人</strong><span>每人退 $3 到余额</span></div>
+  </div>
+</template>
+<dialog id="dialog" aria-labelledby="dialogTitle"><div class="dialoghead"><h2 id="dialogTitle"></h2><button class="close" data-action="close" aria-label="关闭">×</button></div><div id="modalbody"></div></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+</body></html>

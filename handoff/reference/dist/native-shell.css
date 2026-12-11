@@ -1,0 +1,191 @@
+html,body { height:100%; margin:0; }
+body { display:flex; justify-content:center; padding:0; overflow:hidden; background:#e6ddcd; }
+.app-frame { width:min(100%,448px); height:100vh; height:100dvh; display:flex; flex-direction:column; color:var(--ink); background:var(--sheet) var(--grain); background-size:var(--grain-size); box-shadow:0 0 0 1px #d6cbb8; --inset:15px; }
+.native-top { flex:none; position:static; z-index:2; padding-top:env(safe-area-inset-top); border:0; background:transparent; }
+.native-top .headin { width:auto; min-height:65px; margin:0 var(--inset); padding:3px 0; display:flex; align-items:center; justify-content:space-between; }
+.native-top .brand { width:91px; min-height:44px; padding:0; background:transparent; border:none; }
+.native-top .brand-print { display:block; width:88px; height:auto; }
+#fb-language { display:inline-flex; align-items:center; gap:6px; min-height:44px; border:0; padding:2px 3px 2px 8px; background:transparent; color:var(--mute); font-weight:750; }
+#fb-language .language-globe { font:750 20px/1 var(--sans); }
+.app-main { display:flex; flex-direction:column; width:100%; min-height:0; flex:1; position:relative; }
+.app-main .run-hero { --hero-gutter:14px; flex:none; margin:0 var(--inset) 0; padding:10px var(--hero-gutter) 0; border-radius:16px; }
+.app-main .run-faces { padding:3px 0 6px; }
+.run-clock { min-width:0; }
+.run-clock .clock-caption { font:650 12px/1.5 var(--sans); letter-spacing:normal; color:#654c2e; }
+.clock-reading { gap:3px; align-items:baseline; }
+#cutoffPrefix { font-size:12px; }
+#cutoffClock { font:800 21px/1.3 var(--sans); font-variant-numeric:tabular-nums; color:var(--deep); letter-spacing:-.025em; }
+.app-main .mine-map { --rail-y:43px; --pole-height:38px; --pad:15px; margin:4px var(--pad) 2px 0; height:calc(var(--rail-y) + 34px); }
+.app-main .ride { height:6px; }
+.app-main .ride-traveler { width:37px; height:38px; bottom:1px; }
+.app-main .flag-cloth { width:18px; height:12px; }
+.app-main .flag-cloth::after { font-size:9px; }
+.app-main .flag-hoist { transform:translateY(6px); }
+.app-main .station[data-reached="true"] .flag-hoist { transform:none; }
+.app-main .station-label,.app-main .station[data-edge] .station-label { left:0; top:9px; display:flex; justify-content:center; gap:3px; align-items:baseline; transform:translateX(-50%); text-align:center; color:#705339; }
+.app-main .station-label b,.app-main .station-label small { display:inline; font:650 11px/1.25 var(--sans); }
+.app-main .hero-actions { display:flex; justify-content:flex-end; align-items:center; padding:7px var(--hero-gutter); min-height:48px; }
+.app-main .hero-actions .invite { margin-left:auto; flex:none; min-height:38px; padding:7px 12px; border-radius:10px; font-size:15px; }
+.page-tabs { flex:none; display:flex; align-items:stretch; gap:24px; margin:0; padding:4px calc(var(--inset) + 8px) 2px; }
+.page-tabs button { position:relative; font-weight:800; font-size:21px; line-height:1.35; background:none; border:0; border-radius:0; padding:6px 0; min-height:43px; color:var(--mute); }
+.page-tabs button.active { color:var(--tomato); }
+.page-tabs button.active::after { content:""; position:absolute; bottom:2px; left:4%; right:4%; height:3px; background:var(--tomato); border-radius:2px; }
+.app-scroll { min-height:0; flex:1; overflow:auto; overscroll-behavior:contain; scrollbar-width:thin; padding:0 var(--inset) 9px; scroll-padding-block:4px; }
+#catalog { display:block; }
+.pool-cat-grid { display:grid; grid-template-columns:minmax(0,1fr); gap:7px; }
+.pool-cat-filters { gap:7px; margin:2px 0 8px; }
+.pool-cat-filters button { min-height:31px; min-width:59px; padding:4px 11px; font-size:13px; }
+.pool-cat-card.pool-cat-card { box-sizing:border-box; display:grid; grid-template-columns:clamp(78px,25vw,112px) minmax(0,1fr); gap:0; min-height:85px; padding:5px; border-radius:13px; }
+.pool-cat-photo,.pool-cat-drink .pool-cat-photo,.pool-cat-food .pool-cat-photo { border-radius:9px; min-height:73px; aspect-ratio:auto; }
+.pool-cat-photo img { position:absolute; inset:0; }
+.pool-cat-photo>span { display:none; }
+.pool-cat-details,.pool-cat-drink .pool-cat-details { gap:3px; padding:5px 4px 3px 10px; justify-content:space-between; }
+.pool-cat-details h3,.pool-cat-drink .pool-cat-details h3 { font-size:16px; line-height:1.24; letter-spacing:0; }
+.pool-cat-bottom { flex-wrap:nowrap; align-items:center; }
+.pool-cat-bottom>strong { color:var(--tomato); font-size:16px; }
+.pool-cat-quantity { gap:1px; }
+.pool-cat-quantity button { min-height:31px; min-width:31px; width:31px; height:31px; padding:0; }
+.pool-cat-quantity button span { font-size:21px; }
+.app-frame .community-dock { display:block; margin:0; }
+.app-frame #communityContent { max-height:none; margin:1px 0 0; overflow:visible; padding:10px 11px; border-radius:13px; }
+.app-frame .community-filters { border:0; background:#f4ead7; padding:2px; }
+.app-frame .community-filter { padding:4px 12px; min-height:36px; font-size:14px; }
+.app-frame .community-filter[aria-pressed="true"] { background:var(--sheet); box-shadow:inset 0 0 0 1px var(--rule); }
+.app-frame .community-write { min-height:35px; background:none; color:var(--tomato); font-size:15px; }
+.community-post-meta .avatar { display:grid; place-content:center; width:26px; height:26px; flex:none; border-radius:50%; background:#f3dc99; color:#6b4d25; font-weight:750; }
+.community-post-meta time { margin-left:auto; }
+.community-sample-image { display:block; width:100%; height:105px; object-fit:cover; border-radius:8px; margin:8px 0; }
+.community-dish { display:flex; justify-content:space-between; width:100%; }
+.app-frame .community-post-text { font-weight:600; }
+.app-frame .community-write:before { content:"＋ "; }
+.app-frame .community-scope { font-size:11px; }
+#order .intro { margin:0; padding:4px 0 11px; }
+#order .intro h1 { font-size:24px; }
+#order .wallet-card,#order .ordercard { margin-block:0 10px; }
+.app-frame footer { margin:15px 0 0; padding:10px 0 4px; border:0; color:#766754; }
+.app-frame footer button { min-height:34px; }
+/* Summary, price explainer and checkout have separate hit areas and native actions. */
+.app-frame .ticket { flex:none; position:relative; inset:auto; z-index:3; width:100%; display:grid; grid-template-columns:max-content minmax(0,1fr) auto; align-items:center; gap:4px; padding:7px var(--inset) max(8px,env(safe-area-inset-bottom)); border-width:1px 0 0; border-radius:0; }
+.app-frame .receipt-details { display:block; }
+.app-frame .receipt-details summary { display:flex; align-items:center; gap:5px; min-height:44px; padding:0 1px; list-style:none; }
+.receipt-chevron { width:6px; height:6px; border:solid var(--mute); border-width:1.3px 1.3px 0 0; transform:rotate(-45deg) translateY(1px); }
+.receipt-details[open] .receipt-chevron { transform:rotate(135deg); }
+.receipt-sr { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+.receipt-caption { min-width:0; }
+.receipt-caption #prepayInfo,.receipt-caption #totalLabel { font:600 13px/1.25 var(--sans); color:var(--mute); }
+.receipt-caption #prepayInfo { min-width:44px; min-height:44px; padding:0 4px; background:transparent; border:0; text-decoration:underline; text-decoration-style:dotted; text-underline-offset:4px; border-radius:5px; }
+.prepay-rules { display:grid; gap:10px; padding:0 0 2px; color:var(--ink); }
+.prepay-rules p { margin:0; line-height:1.5; }
+.prepay-example { display:grid; gap:3px; padding:11px 13px; background:#f8e2ab; border-radius:11px; }
+.prepay-example b,.prepay-example span { font-size:14px; }
+.prepay-example strong { font-size:21px; }
+#totalPrice { color:#b72f23; font:800 25px/1.13 var(--sans); font-variant-numeric:tabular-nums lining-nums; letter-spacing:-.035em; }
+.app-frame .ticket>.primary { display:block; margin:0; min-width:107px; min-height:43px; width:auto; padding:8px 16px; }
+.app-frame .receipt-lines { position:absolute; left:0; right:0; bottom:100%; top:auto; max-height:var(--panel-space,35dvh); overflow:auto; background:var(--sheet) var(--grain); padding:14px var(--inset); border:1px solid var(--rule); box-shadow:0 -4px 16px #35271c1c; }
+dialog[open] { position:fixed; inset:auto 0 0; margin:0 auto; width:min(100%,448px); max-width:100%; max-height:var(--panel-space,62dvh); padding:0 16px max(14px,env(safe-area-inset-bottom)); overflow:auto; overscroll-behavior:contain; border-radius:18px 18px 0 0; }
+dialog::backdrop { background:linear-gradient(to bottom,transparent 0 var(--hero-bottom,32dvh),#422c1642 var(--hero-bottom,32dvh) 100%); backdrop-filter:none; }
+dialog .dialoghead { position:sticky; top:0; background:var(--sheet) var(--grain); z-index:1; padding:12px 0 8px; margin:0; }
+dialog[data-sheet="pricing"] #dialogTitle:focus { outline:none; }
+dialog[data-sheet="pricing"] .close:focus-visible { outline:2px solid var(--tomato); outline-offset:2px; }
+dialog .dialoghead h2 { font-size:21px; }
+#toast { bottom:76px; }
+[hidden],.app-frame [hidden] { display:none!important; }
+@media(max-width:350px){.app-frame{--inset:8px;}#cutoffClock{font-size:18px;}.app-main .hero-actions .invite{padding-inline:7px;font-size:13px;}.app-main .station-label b,.app-main .station-label small{font-size:10px;}.pool-cat-card.pool-cat-card{grid-template-columns:72px minmax(0,1fr);}.pool-cat-details,.pool-cat-drink .pool-cat-details{padding-left:6px;}}
+@media(max-height:620px){.native-top .headin{min-height:40px;}.native-top .brand-print{width:58px;}.native-top .brand{min-height:38px;}.app-main .run-hero{padding-top:3px;}.app-main .run-faces{padding:2px 0 0;}.app-main .mine-map{--rail-y:26px;--pole-height:22px;height:calc(var(--rail-y) + 24px);margin-top:2px;}.app-main .ride-traveler{height:24px;width:24px;}.app-main .hero-actions{min-height:36px;padding-block:3px;}.app-main .hero-actions .invite{min-height:31px;}.page-tabs button{min-height:35px;padding-block:3px;}.page-tabs{padding-top:1px;}}
+
+.attachment-preview :is(img,video) { display:block; max-width:100%; max-height:145px; margin:0 auto; border-radius:8px; object-fit:contain; }
+
+.pool-cat-quantity button,.pool-cat-quantity .pool-cat-add { position:relative; min-height:44px; min-width:44px; width:44px; height:44px; background:transparent; border:0; isolation:isolate; }
+.pool-cat-quantity button::before { content:""; position:absolute; inset:7px; z-index:-1; border-radius:50%; border:1px solid var(--rule); background:var(--sheet); }
+.pool-cat-quantity .pool-cat-add::before { border-color:var(--tomato); background:var(--tomato); }
+.pool-cat-number { min-width:12px; }
+.page-tabs button,#fb-language,.app-frame .community-filter,.app-frame .community-write,.app-frame .ticket>.primary { min-height:44px; }
+.mine-map[data-large="true"] .station-label { display:flex; flex-direction:column; gap:0; }
+
+/* Use one coordinate system for the poles, the fill, and the centre of the cart. */
+.app-main .ride { border:0; box-shadow:inset 0 0 0 1px #966d42; }
+.app-main .ride-traveler { left:var(--progress); bottom:100%; }
+.app-main .mine-map .miner-sprite { animation:none; transform-origin:50% 100%; }
+.pool-cat-filters button { min-height:44px; }
+.pool-cat-filters button[aria-pressed="true"] { color:var(--sheet); background:var(--tomato); border-color:var(--tomato); }
+
+.my-meals-tabs { display:inline-flex; align-items:center; gap:2px; margin:2px 0 10px; padding:2px; border-radius:24px; background:#f4ead7; }
+.my-meals-tabs button { min-height:40px; padding:5px 14px; color:var(--mute); background:transparent; border:0; border-radius:22px; font:700 14px/1.3 var(--sans); }
+.my-meals-tabs button.active { background:var(--sheet); box-shadow:inset 0 0 0 1px var(--rule); color:var(--ink); }
+#myMeals .wallet-card { width:100%; margin:0 0 14px; }
+#myMeals .wallet-summary { min-height:49px; }
+#myMeals .wallet-summary strong { font-size:29px; }
+#myMeals .wallet-history summary { min-height:38px; padding:8px 0 3px; font-weight:700; }
+#myMeals .wallet-history li { align-items:baseline; gap:7px; }
+.ledger-empty { margin:4px 0 0; color:var(--mute); font-size:13px; }
+#myMeals .order-intro h2 { margin:0; font-size:18px; }
+@media(pointer:coarse){ .my-meals-tabs button,#myMeals .wallet-history summary { min-height:44px; } }
+@media(max-width:350px){ .page-tabs { gap:18px; } .page-tabs button { font-size:19px; } .my-meals-tabs button { padding-inline:9px; } }
+
+/* Keep the miner and the active chat composer inside a panned keyboard viewport. */
+.app-frame[data-chat-raised] { position:fixed; top:var(--chat-visible-top); inset-inline:0; margin-inline:auto; height:var(--chat-visible-height); }
+.app-frame[data-chat-compact] .native-top .headin { min-height:35px; padding-block:0; }
+.app-frame[data-chat-compact] .native-top .brand { min-height:34px; }
+.app-frame[data-chat-compact] .native-top .brand-print { width:53px; }
+.app-frame[data-chat-compact] .native-top #fb-language { min-height:35px; }
+.app-frame[data-chat-compact] .run-hero { padding-top:2px; }
+.app-frame[data-chat-compact] .run-faces { padding:0; }
+.app-frame[data-chat-compact] .mine-map { --rail-y:24px; --pole-height:21px; height:46px; margin-top:1px; }
+.app-frame[data-chat-compact] .ride-traveler { width:23px; height:23px; }
+.app-frame[data-chat-compact] .hero-actions { min-height:33px; padding-block:2px; }
+.app-frame[data-chat-compact] .hero-actions .invite { min-height:29px; padding-block:3px; }
+.app-frame[data-chat-compact] .page-tabs { padding-block:1px 0; }
+.app-frame[data-chat-compact] .page-tabs button { min-height:36px; padding-block:3px; }
+.app-frame[data-chat-compact] .my-meals-tabs button { min-height:32px; padding-block:3px; }
+
+/* The interactive lamp sits on the existing sprite; the rail keeps its original geometry. */
+.miner-button { position:absolute; z-index:2; left:50%; top:50%; width:max(100%,44px); height:max(100%,44px); transform:translate(-50%,-50%); display:block; background:transparent; box-shadow:none; border:0; margin:0; padding:0; color:inherit; cursor:pointer; pointer-events:auto; }
+.miner-button:focus-visible { outline:2px solid var(--deep); outline-offset:2px; border-radius:8px; }
+.ride-traveler .miner-sprite { display:block; pointer-events:none; }
+.miner-lamp { position:absolute; top:16%; left:78%; width:12%; aspect-ratio:1; border-radius:50%; transform:translate(-50%,-50%); background:#fff5a1; box-shadow:0 0 3px 1px #fff0a2,0 0 7px 3px #f8b839af; pointer-events:none; animation:miner-lamplight 3.3s ease-in-out infinite; }
+@keyframes miner-lamplight { 0%,100% { opacity:.40; } 50% { opacity:.9; } }
+@media(prefers-reduced-motion:reduce){.miner-lamp { animation:none; opacity:.65; }}
+.app-main .run-hero.miner-tip-open { overflow:visible; z-index:3; }
+.miner-tip { position:absolute; z-index:5; width:max-content; max-width:min(174px,74%,var(--tip-room,174px)); box-sizing:border-box; margin:0; padding:7px 10px; border:1px solid #aa8150; border-radius:10px; background:#fff7df var(--grain); color:var(--ink); font:650 12px/1.46 var(--sans); white-space:pre-line; overflow-wrap:break-word; box-shadow:0 2px 4px #683b1b1c; }
+.miner-tip::after { content:""; position:absolute; left:var(--tail,14px); bottom:-5px; width:8px; height:8px; background:#fff7df; border:solid #aa8150; border-width:0 1px 1px 0; transform:translateX(-50%) rotate(45deg); }
+.miner-tip-tight { padding-inline:4px; font-size:11px; }
+.miner-tip-side::after { left:-5px; top:var(--tail); bottom:auto; transform:translateY(-50%) rotate(135deg); }
+.miner-tip[hidden] { display:none; }
+
+.run-hero[data-miner-state="price"] .miner-lamp,.run-hero[data-miner-state="nudge"] .miner-lamp,.run-hero[data-miner-state="chat"] .miner-lamp {animation:none;opacity:.66;}
+#minerTip [hidden],#minerChat[hidden],#minerThread[hidden]{display:none;}
+#minerAsk,#minerNudge,#minerNudgeClose {font:inherit;background:none;border:0;color:inherit;padding:0;}
+#minerAsk {display:block;text-align:start;min-height:36px;width:100%;}
+#minerAskLabel {float:right;margin-left:4px;font-size:.9em;color:var(--deep);}
+#minerNudge {min-height:30px;color:var(--deep);}
+#minerNudgeClose {margin-left:4px;min-width:26px;min-height:30px;}
+.run-hero[data-miner-state="nudge"] .miner-tip {white-space:nowrap;padding:2px 5px 2px 9px;}
+.miner-chat {position:absolute;z-index:8;left:var(--inset);right:var(--inset);bottom:max(7px,env(safe-area-inset-bottom));box-sizing:border-box;display:flex;flex-direction:column;gap:7px;padding:10px 12px;max-height:min(45%,300px);overflow:auto;overscroll-behavior:contain;border:1px solid #ba9c77;border-radius:15px;background:var(--sheet) var(--grain);color:var(--ink);box-shadow:0 3px 18px #39281730;}
+.miner-chat header,.miner-chat form,.miner-topics {display:flex;align-items:center;gap:6px;}
+.miner-chat header {justify-content:space-between;background:transparent;position:static;padding:0;box-shadow:none;border:0;}
+.miner-chat header strong {font-size:15px;}
+.miner-chat button {border:0;font:inherit;}
+#minerChatClose {min-width:34px;min-height:28px;background:transparent;color:var(--mute);font-size:20px;}
+.miner-topics {flex-wrap:wrap;}
+.miner-topics button {min-height:30px;padding:2px 10px;border:1px solid #d8c7a6;border-radius:16px;color:#67482c;background:#f8efdd;font-size:12px;font-weight:700;}
+.miner-chat input {min-width:0;flex:1;font-size:16px;padding:6px 10px;min-height:38px;border:1px solid var(--rule);background:#fffbf2;color:var(--ink);border-radius:10px;}
+#minerChatSend {width:40px;height:38px;background:var(--tomato);color:white;font-size:20px;font-weight:700;border-radius:10px;}
+#minerChatSend:disabled {opacity:.46;}
+.miner-thread {min-height:42px;overflow:auto;overscroll-behavior:contain;}
+.miner-thread p {margin:0 0 6px;font:550 13px/1.45 var(--sans);overflow-wrap:anywhere;}
+.miner-thread .miner-question {color:var(--deep);text-align:right;font-weight:700;}
+@media(max-height:520px){.miner-chat {max-height:52%;gap:3px;padding:5px 8px;}}
+
+#minerTip {white-space:normal;}
+#minerTipText {white-space:pre-line;}
+.run-hero[data-miner-state="nudge"] .miner-tip {display:flex;align-items:center;white-space:normal;}
+#minerNudge {min-width:0;line-height:1.3;text-align:left;}
+#minerNudgeClose {flex:none;}
+
+/* Keep an attached photo, its remove button and the message controls reachable on short screens. */
+.app-frame[data-chat-short] .reminder-form:has(.chat-attachment:not([hidden])) { display:grid; grid-template-columns:50px minmax(0,1fr); gap:3px; align-items:center; }
+.app-frame[data-chat-short] .chat-attachment:not([hidden]) { position:relative; width:50px; min-height:44px; margin:0; }
+.app-frame[data-chat-short] .chat-attachment img { width:37px; height:35px; }
+.app-frame[data-chat-short] .chat-attachment .chat-tool { position:absolute; top:0; right:0; width:27px; height:27px; border:1px solid var(--rule); background:var(--sheet); border-radius:50%; }
+.app-frame[data-chat-short] .chat-quick-compose { flex-shrink:1; min-height:50px; overflow-y:auto; overscroll-behavior:contain; }
+.app-frame[data-chat-short] .chat-quick-line { position:sticky; bottom:0; background:var(--sheet) var(--grain); }

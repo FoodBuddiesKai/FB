@@ -1,0 +1,8 @@
+node_modules/
+.wrangler/
+.dev.vars
+*.xcuserstate
+xcuserdata/
+DerivedData/
+ios/FoodBudies.xcodeproj/
+.DS_Store

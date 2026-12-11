@@ -1,0 +1,14 @@
+html:lang(en) .page-tabs { column-gap:clamp(10px,4vw,22px); }
+html:lang(en) .page-tabs button { font-size:clamp(16px,4.5vw,20px); white-space:nowrap; }
+html:lang(en) .app-main .hero-actions .invite { font-size:clamp(12px,3.25vw,14px); }
+html:lang(en) #cutoffPrefix { font-size:10px; }
+#fb-language { min-width:44px; min-height:44px; gap:5px; padding:0 4px; justify-content:center; align-items:center; border-radius:8px; }
+#fb-language [data-language-target] { font:750 13px/1 var(--sans); }
+#fb-language:focus-visible { outline:2px solid #a63525; outline-offset:2px; }
+#fb-language .language-globe {
+  display:inline-block; box-sizing:border-box; position:relative; height:22px; width:22px; flex:none;
+  border:1.65px solid currentColor; border-radius:50%; font-size:0; line-height:0;
+}
+.language-globe::before,.language-globe::after { content:""; position:absolute; pointer-events:none; }
+.language-globe::before { inset:-1px 4px; border:1.4px solid currentColor; border-radius:50%; }
+.language-globe::after { top:50%; left:0; right:0; border-top:1.4px solid currentColor; transform:translateY(-50%); }

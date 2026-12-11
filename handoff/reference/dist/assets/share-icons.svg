@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="ig-color" cx=".18" cy="1" r="1.2" gradientUnits="objectBoundingBox">
+      <stop stop-color="#ffe475"/><stop offset=".27" stop-color="#ff9b32"/><stop offset=".53" stop-color="#f23b67"/><stop offset=".78" stop-color="#c52aa0"/><stop offset="1" stop-color="#664fd3"/>
+    </radialGradient>
+    <linearGradient id="msg-color" x2="1" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#168dff"/><stop offset=".45" stop-color="#7359fc"/><stop offset=".74" stop-color="#c746d8"/><stop offset="1" stop-color="#ff6578"/>
+    </linearGradient>
+    <g id="camera" fill="none" stroke="#fff" stroke-width="2.75">
+      <rect x="11.5" y="11.5" width="25" height="25" rx="7.5"/><circle cx="24" cy="24" r="6"/>
+      <circle cx="31.6" cy="16.5" r="1.55" fill="#fff" stroke="none"/>
+    </g>
+    <path id="fb-letter" d="M26.7 41V27.6h4.7l.8-5.4h-5.5v-3.5c0-1.7.6-2.9 2.9-2.9h2.8v-4.9c-.9-.2-2.4-.4-4.1-.4-4.6 0-7.4 2.8-7.4 7.7v4h-4.8v5.4h4.8V41z" fill="#fff"/>
+    <g id="clapper" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="11.5" y="13" width="25" height="23" rx="5"/><path d="M12 20.4h24M17 13.5l4.4 6.2m3.4-6.2 4.4 6.2"/>
+      <path d="m21.3 24 7.8 4.5-7.8 4.5z" fill="#fff" stroke="none"/>
+    </g>
+    <path id="music-note" d="M26 10h5c.6 4.9 2.9 7.5 7.5 8v5.3c-3-.1-5.4-1-7.5-2.5v10a9.1 9.1 0 1 1-10.8-8.9v5.3a4 4 0 1 0 5.8 3.6z"/>
+  </defs>
+  <symbol id="facebook" viewBox="0 0 48 48">
+    <circle cx="24" cy="24" r="23" fill="#1877f2"/><use href="#fb-letter" transform="translate(-1 -3) scale(1.1)"/>
+  </symbol>
+  <symbol id="instagram" viewBox="0 0 48 48">
+    <circle cx="24" cy="24" r="23" fill="url(#ig-color) #cf3977"/><use href="#camera"/>
+  </symbol>
+  <symbol id="instagram-story" viewBox="0 0 48 48">
+    <circle cx="24" cy="24" r="21.5" fill="none" stroke="url(#ig-color)" stroke-width="3.4"/>
+    <circle cx="24" cy="24" r="17.8" fill="url(#ig-color) #cf3977"/><use href="#camera" transform="translate(5.8 5.8) scale(.76)"/>
+  </symbol>
+  <symbol id="instagram-reel" viewBox="0 0 48 48">
+    <circle cx="24" cy="24" r="23" fill="url(#ig-color) #cf3977"/><use href="#clapper"/>
+  </symbol>
+  <symbol id="facebook-story" viewBox="0 0 48 48">
+    <circle cx="24" cy="24" r="21.5" fill="none" stroke="#1877f2" stroke-width="3.4"/>
+    <circle cx="24" cy="24" r="17.8" fill="#1877f2"/><use href="#fb-letter" transform="translate(4 2) scale(.82)"/>
+  </symbol>
+  <symbol id="facebook-reel" viewBox="0 0 48 48">
+    <circle cx="24" cy="24" r="23" fill="#1877f2"/><use href="#clapper"/>
+  </symbol>
+  <symbol id="whatsapp" viewBox="0 0 48 48">
+    <circle cx="24" cy="24" r="23" fill="#21bd62"/>
+    <path d="M35.7 24a11.8 11.8 0 0 1-17.8 10.2l-6.3 1.9 1.9-6.1a11.8 11.8 0 1 1 22.2-6z" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/>
+    <path d="m19.7 16.9 1.9 3.5c.4.8-.2 1.4-1 2.3 1.1 2.2 2.9 3.8 5.1 4.8.8-1 1.2-1.9 2.2-1.5l3.5 1.7c.5 1.2-.5 3.3-2.1 3.7-1.7.4-4.8-.6-7.8-3.1-3.2-2.6-5.1-5.5-5.1-7.8 0-1.5 1.2-3.8 3.3-3.6z" fill="#fff"/>
+  </symbol>
+  <symbol id="sms" viewBox="0 0 48 48">
+    <circle cx="24" cy="24" r="23" fill="#2bc65a"/>
+    <path d="M39 22.8c0 6.7-6.6 12-15 12-2 0-3.8-.3-5.5-.7L12 37l1.8-5.5c-3-2.1-4.8-5.2-4.8-8.7 0-6.6 6.7-12 15-12s15 5.4 15 12z" fill="#fff"/>
+  </symbol>
+  <symbol id="messenger" viewBox="0 0 48 48">
+    <circle cx="24" cy="24" r="23" fill="url(#msg-color) #7765dd"/>
+    <path d="M24 10.1c-8 0-14 5.6-14 13.1 0 4.1 1.7 7.7 5 10v5l4.7-2.6c1.3.4 2.7.6 4.3.6 8 0 14-5.7 14-13s-6-13.1-14-13.1z" fill="#fff"/>
+    <path d="m14.9 27.9 7.2-10 5.2 3.8 6.4-3.7-7.2 10.1-5.2-3.8z" fill="#8c4af7"/>
+  </symbol>
+  <symbol id="linkedin" viewBox="0 0 48 48">
+    <circle cx="24" cy="24" r="23" fill="#0a66c2"/>
+    <g fill="#fff"><circle cx="14" cy="15" r="2.6"/><path d="M11.7 20h4.7v15h-4.7zm8 0h4.5v2.1c1.1-1.7 2.8-2.6 5-2.6 4.1 0 6.4 2.5 6.4 7.2V35h-4.8v-7.6c0-2.5-.8-3.8-2.9-3.8-2.2 0-3.3 1.6-3.3 4.1V35h-4.9z"/></g>
+  </symbol>
+  <symbol id="tiktok" viewBox="0 0 48 48">
+    <circle cx="24" cy="24" r="23" fill="#151515"/>
+    <use href="#music-note" fill="#26ece7" transform="translate(-1.3 -1.1)"/><use href="#music-note" fill="#fe365c" transform="translate(1.4 .9)"/><use href="#music-note" fill="#fff"/>
+  </symbol>
+  <symbol id="email" viewBox="0 0 48 48">
+    <circle cx="24" cy="24" r="23" fill="#3982cc"/>
+    <g stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none">
+      <rect x="10.1" y="14.5" width="27.8" height="19.5" rx="2.8"/><path d="m11.4 16.1 12.6 9.5 12.6-9.5"/>
+    </g>
+  </symbol>
+  <symbol id="x" viewBox="0 0 48 48">
+    <circle cx="24" cy="24" r="23" fill="#151515"/>
+    <path d="M12.8 12.5h7.6l6.2 8.2 7.4-8.2h3l-9.1 10.1 9.9 13h-7.5l-7.1-9.3-8.4 9.3h-3.1l10.1-11.2zm4.3 2.3L31.4 33.4h2.2L19.2 14.8z" fill="#fff" fill-rule="evenodd"/>
+  </symbol>
+  <symbol id="youtube" viewBox="0 0 48 48">
+    <circle cx="24" cy="24" r="23" fill="#f31313"/>
+    <rect x="9.2" y="14.4" width="29.6" height="19.2" rx="5.5" fill="#fff"/><path d="m21.3 18.8 8.5 5.2-8.5 5.2z" fill="#ed1414"/>
+  </symbol>
+  <symbol id="snapchat" viewBox="0 0 48 48">
+    <circle cx="24" cy="24" r="23" fill="#fffc00"/>
+    <path d="M24 9.5c-5.1 0-7.7 3.6-7.7 8.6l.1 3c-.7.6-2.6-1.4-3.3.2-.5 1.1.3 1.9 2.8 2.9.5.2.6.5.4 1.3-1 3-3 4.6-5.8 5.6.5 1.3 2.3 1.9 4 2.1l.7 2.1c1.8.2 2.6-.8 4.2-.2 1.8.6 2.9 2 4.6 2 1.8 0 2.9-1.4 4.7-2 1.6-.6 2.5.4 4.2.2l.7-2.1c1.9-.2 3.5-.9 4-2.1-2.8-.9-4.9-2.6-5.8-5.6-.3-.8-.1-1.1.4-1.3 2.4-1 3.2-1.8 2.8-2.9-.8-1.6-2.6.4-3.3-.2l.1-3c0-5-2.6-8.6-7.8-8.6z" fill="#fff" stroke="#171717" stroke-width="1.5" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="qr" viewBox="0 0 48 48">
+    <circle cx="24" cy="24" r="23" fill="#e9e6df"/>
+    <g stroke="#272522" stroke-width="2.5" fill="none"><path d="M12.5 12.5h8.5V21h-8.5zm14.5 0h8.5V21H27zM12.5 27H21v8.5h-8.5z"/></g>
+    <path fill="#272522" d="M15.4 15.4h2.7v2.7h-2.7zm14.5 0h2.7v2.7h-2.7zm-14.5 14.5h2.7v2.7h-2.7zm10.6-4.1h3.3v3.3H26zm6.5 0h3.3v6.5h-3.3zm-6.5 6.5h3.3v3.3H26zm3.3-3.2h3.2v3.2h-3.2zm3.2 6.5h3.3v-3.3h-3.3z"/>
+  </symbol>
+  <symbol id="nextdoor" viewBox="0 0 48 48">
+    <circle cx="24" cy="24" r="23" fill="#a8ef67"/>
+    <path d="M11.8 34V16.1h5.7v3.3c1.5-2.6 3.8-3.9 6.8-3.9 5.1 0 8.1 3.4 8.1 8.6v4.4c0 1.1.5 1.7 1.5 1.7h2v4.6h-3.2c-4 0-6.2-2-6.2-6.3v-4c0-2.6-1.2-4.1-3.7-4.1-2.7 0-4.7 2-4.7 5.2V34z" fill="#173826"/>
+  </symbol>
+  <symbol id="events" viewBox="0 0 48 48">
+    <circle cx="24" cy="24" r="23" fill="#ee7663"/>
+    <g stroke="#fff" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round" fill="none">
+      <rect x="11.5" y="14.5" width="25" height="22" rx="3"/><path d="M18 11v6.1M30 11v6.1m-18.5 4.5h25m-18.2 6.9 3.6 3.5 7.5-7.1"/>
+    </g>
+  </symbol>
+  <symbol id="more" viewBox="0 0 48 48">
+    <circle cx="24" cy="24" r="23" fill="#e9e6df"/>
+    <g fill="#3d3933"><circle cx="14" cy="24" r="2.6"/><circle cx="24" cy="24" r="2.6"/><circle cx="34" cy="24" r="2.6"/></g>
+  </symbol>
+  <symbol id="wechat" viewBox="0 0 48 48">
+    <circle cx="24" cy="24" r="23" fill="#12bd60"/>
+    <path d="M21.5 11.5C15 11.5 10 15.9 10 21.4c0 3.2 1.8 6.1 4.8 7.9l-.7 3.5 3.9-2c1.2.4 2.2.5 3.5.5h.2a8.6 8.6 0 0 1-1.2-4.4c0-5.1 4.8-9.3 10.8-9.3h.7c-1.8-3.6-5.7-6.1-10.5-6.1z" fill="#fff"/>
+    <path d="M40.2 27c0 4.2-3.9 7.7-8.9 7.7-1 0-2-.1-2.8-.3l-3.2 1.6.6-2.9c-2.3-1.4-3.6-3.6-3.6-6.1 0-4.3 4-7.7 9-7.7s8.9 3.4 8.9 7.7z" fill="#fff"/>
+    <g fill="#12a457"><circle cx="17.4" cy="18.9" r="1.3"/><circle cx="25.2" cy="18.9" r="1.3"/><circle cx="28.3" cy="25.3" r="1.05"/><circle cx="34.6" cy="25.3" r="1.05"/></g>
+  </symbol>
+</svg>

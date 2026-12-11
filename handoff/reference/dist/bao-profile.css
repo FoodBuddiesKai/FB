@@ -1,0 +1,88 @@
+#profileSettings {
+  color:var(--ink,#332920);
+  padding:2px 0 18px;
+  font-family:var(--sans,system-ui,sans-serif);
+}
+#profileSettings[hidden],#profileSettings [hidden]{display:none!important}
+#profileSettings button, #profileSettings input{font:inherit}
+#profileSettings button{
+  box-sizing:border-box; touch-action:manipulation; color:inherit; cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+}
+#profileSettings button:focus-visible,#profileSettings input:focus-visible{
+  outline:2px solid #95662c;outline-offset:2px;
+}
+#profileSettings h3{margin:0;color:var(--ink,#332920);font-size:16px;font-weight:760;line-height:1.35}
+.bao-identity,.bao-looks,.bao-links,.bao-editor,.bao-activity{
+  box-sizing:border-box;border:1px solid var(--rule,#d7c8b2);border-radius:15px;
+  background:var(--sheet,#fffbf1) var(--grain,none);
+}
+#profileSettings .bao-identity{
+  display:flex;align-items:center;text-align:start;gap:13px;width:100%;min-height:72px;
+  padding:12px 16px;margin-bottom:9px;
+}
+.bao-identity .bao-name{font-size:18px;font-weight:760;text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
+.bao-avatar{
+  flex:none;width:45px;height:45px;border-radius:50%;display:inline-grid;place-items:center;
+  color:#7e3b25;background:#f4d4ad;font-weight:750;font-size:19px;overflow:hidden;
+  box-shadow:inset 0 0 0 1px #9e603524;
+}
+.bao-avatar img{width:100%;height:100%;object-fit:cover;display:block}
+.bao-edit-mark,.bao-chevron{flex:none;margin-inline-start:auto;color:var(--mute,#655748);font-weight:560}
+.bao-edit-mark{font-size:19px;line-height:1}
+.bao-chevron{font:23px/1 system-ui,sans-serif}
+.bao-looks{padding:14px 15px 12px;margin-bottom:9px}
+.bao-look-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:11px}
+#profileSettings .bao-look{
+  display:flex;flex-direction:column;align-items:stretch;background:transparent;border:none;
+  padding:0;min-height:72px;text-align:center;
+}
+.bao-portrait{
+  position:relative;height:57px;box-sizing:border-box;overflow:hidden;display:grid;place-items:center;
+  border:1px solid #daccb3;border-radius:10px;
+}
+.bao-color-classic{background:#f6e7c6}.bao-color-sprout{background:#e1e9d3}.bao-color-chef{background:#f4ddce}
+.bao-portrait img{height:47px;width:auto;image-rendering:pixelated;display:block}
+.bao-look[aria-pressed="true"] .bao-portrait{border:1.75px solid var(--tomato,#b72f23)}
+.bao-check{
+  position:absolute;right:4px;top:4px;display:grid;place-items:center;width:13px;height:13px;
+  border-radius:50%;background:var(--tomato,#b72f23);color:#fff8e7;
+  font-style:normal;font-size:9px;line-height:1;
+}
+.bao-look-label{margin-top:4px;font-size:12.5px;font-weight:650;letter-spacing:.01em}
+.bao-links{padding:0 14px}
+#profileSettings .bao-link,#profileSettings .bao-activity-item{
+  width:100%;min-height:43px;display:flex;align-items:center;text-align:start;gap:12px;
+  background:none;border:0;padding:8px 1px;font-size:14px;font-weight:620;
+}
+.bao-link+.bao-link,.bao-activity-item+.bao-activity-item{border-top:1px solid #e5d8c3!important}
+.bao-editor,.bao-activity{padding:12px 15px 15px}
+.bao-section-heading{position:relative;display:flex;align-items:center;justify-content:center;min-height:40px;margin-bottom:6px}
+#profileSettings .bao-section-heading h3{padding:0 64px;text-align:center}
+#profileSettings .bao-back{position:absolute;left:-5px;top:0;border:0;background:none;height:40px;color:var(--deep,#943527);font-size:14px;font-weight:650}
+.bao-edit-avatar{min-height:66px;display:flex;align-items:center;gap:10px;margin:2px 0 12px}
+#profileSettings .bao-avatar-button{border:0;display:grid;place-items:center;background:none;padding:0}
+.bao-large{height:55px;width:55px;font-size:22px}
+#profileSettings .bao-text-action{min-height:40px;border:0;background:none;color:var(--deep,#95372a);font-size:13px;font-weight:650;padding:0 3px}
+.bao-file{display:none}
+.bao-field{display:block;font-size:13px;font-weight:650;margin-bottom:5px}
+#profileSettings .bao-input{
+  box-sizing:border-box;width:100%;min-height:43px;border:1px solid #cbbb9f;border-radius:9px;
+  padding:8px 12px;font-size:16px;color:var(--ink,#332920);background:#fffdf7;
+}
+.bao-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:13px}
+#profileSettings .bao-primary,#profileSettings .bao-secondary{
+  min-height:40px;border:1px solid var(--rule,#cfc1aa);border-radius:10px;font-size:14px;font-weight:700;padding:5px 17px;
+}
+#profileSettings .bao-primary{background:var(--tomato,#b72f23);border-color:var(--tomato,#b72f23);color:#fff9e9}
+#profileSettings .bao-primary:disabled{cursor:default;opacity:.5}
+#profileSettings .bao-secondary{background:var(--sheet,#fffbf1);color:var(--mute,#655748)}
+.bao-status,.bao-empty{font-size:14px;line-height:1.45;color:var(--mute,#655748)}
+.bao-status{margin:8px 0 0}.bao-empty{margin:18px 0 20px;text-align:center}
+.bao-post-title{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#minerChatTitle{display:inline-flex;align-items:center;gap:7px}
+#minerChatTitle::before {
+  content:"";display:inline-block;width:25px;height:27px;flex:none;
+  background-image:var(--bao-chat-image);background-repeat:no-repeat;background-position:center;
+  background-size:contain;image-rendering:pixelated;
+}
