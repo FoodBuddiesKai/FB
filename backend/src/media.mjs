@@ -17,23 +17,36 @@ export function decodePhoto(value, maxBytes = MAX_PHOTO_BYTES) {
 }
 
 export async function storePhoto(env, folder, bytes) {
-  if (!env.MEDIA) throw new HttpError("temporarily_unavailable", 503);
   const key = `${folder}/${crypto.randomUUID()}.jpg`;
-  await env.MEDIA.put(key, bytes, { httpMetadata: { contentType: "image/jpeg" } });
+  if (env.MEDIA) {
+    await env.MEDIA.put(key, bytes, { httpMetadata: { contentType: "image/jpeg" } });
+  } else if (env.DB) {
+    // Without R2, photos live in D1 (each row is well under D1's 2 MB limit).
+    await env.DB.prepare(`INSERT INTO media (key, bytes, created_at) VALUES (?1, ?2, ?3)`).bind(key, bytes, Date.now()).run();
+  } else {
+    throw new HttpError("temporarily_unavailable", 503);
+  }
   return key;
 }
 
 export async function deletePhotos(env, keys) {
   const list = keys.filter(Boolean);
-  if (list.length && env.MEDIA) await env.MEDIA.delete(list);
+  if (!list.length) return;
+  if (env.MEDIA) await env.MEDIA.delete(list);
+  if (env.DB) await env.DB.batch(list.map(key => env.DB.prepare(`DELETE FROM media WHERE key = ?1`).bind(key)));
 }
 
 export const mediaURL = key => key ? "/media/" + key : null;
 
 export async function serveMedia(env, key) {
   if (!/^(p|a|i)\/[0-9a-f-]{36}\.jpg$/.test(key)) return new Response("Not found", { status: 404 });
-  const object = env.MEDIA && await env.MEDIA.get(key);
-  if (!object) return new Response("Not found", { status: 404 });
-  return new Response(object.body, { headers: {
+  let body = null;
+  if (env.MEDIA) body = (await env.MEDIA.get(key))?.body ?? null;
+  if (!body && env.DB) {
+    const bytes = await env.DB.prepare(`SELECT bytes FROM media WHERE key = ?1`).bind(key).first("bytes");
+    if (bytes != null) body = new Uint8Array(bytes);
+  }
+  if (!body) return new Response("Not found", { status: 404 });
+  return new Response(body, { headers: {
     "Content-Type": "image/jpeg", "Cache-Control": "public, max-age=31536000, immutable", "X-Content-Type-Options": "nosniff" } });
 }

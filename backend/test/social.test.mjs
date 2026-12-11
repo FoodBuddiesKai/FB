@@ -209,3 +209,14 @@ test("public pages for App Store review exist", async t => {
   const config = await h.api("GET", "/api/config");
   assert.equal(config.data.menu.length, 10);
 });
+
+test("without an R2 bucket, photos are stored in and served from D1", async t => {
+  const h = harness(t, { env: { MEDIA: undefined } });
+  const a = await h.login("alice");
+  const avatar = await h.api("PUT", "/api/me/avatar", { token: a.token, body: { photo: tinyJpeg } });
+  assert.equal(avatar.status, 200, JSON.stringify(avatar.data));
+  const served = await h.api("GET", avatar.data.avatarURL);
+  assert.equal(served.status, 200);
+  await h.api("PUT", "/api/me/avatar", { token: a.token, body: { photo: null } });
+  assert.equal((await h.api("GET", avatar.data.avatarURL)).status, 404);
+});

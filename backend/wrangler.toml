@@ -9,9 +9,11 @@ database_name = "foodbudies"
 database_id = "REPLACE_WITH_D1_DATABASE_ID"   # from: npx wrangler d1 create foodbudies
 migrations_dir = "migrations"
 
-[[r2_buckets]]
-binding = "MEDIA"
-bucket_name = "foodbudies-media"              # from: npx wrangler r2 bucket create foodbudies-media
+# Optional: photos go to R2 when this binding exists, otherwise into the D1 `media` table.
+# Enable R2 in the Cloudflare dashboard, run `npx wrangler r2 bucket create foodbudies-media`, then uncomment:
+# [[r2_buckets]]
+# binding = "MEDIA"
+# bucket_name = "foodbudies-media"
 
 [triggers]
 crons = ["*/5 * * * *"]
