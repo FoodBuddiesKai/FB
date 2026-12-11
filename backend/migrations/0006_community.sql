@@ -69,3 +69,5 @@ CREATE TABLE blocks (
 );
 
 ALTER TABLE hall_entries ADD COLUMN removed_at INTEGER;
+
+ALTER TABLE users ADD COLUMN banned_at INTEGER;

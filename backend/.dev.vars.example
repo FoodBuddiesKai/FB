@@ -1,0 +1,6 @@
+# Copy to .dev.vars for `npm run dev` (local only, git-ignored).
+DEV_LOGIN=1
+ADMIN_IDS=
+STRIPE_SECRET_KEY=sk_test_xxx
+STRIPE_PUBLISHABLE_KEY=pk_test_xxx
+STRIPE_WEBHOOK_SECRET=whsec_xxx

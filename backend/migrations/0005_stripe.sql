@@ -27,10 +27,10 @@ CREATE INDEX card_payments_by_run ON card_payments(participant_id, run_id);
 CREATE TABLE refund_jobs (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     journal_id INTEGER UNIQUE,
-    payment_intent_id TEXT,
     participant_id TEXT NOT NULL,
     run_id TEXT NOT NULL,
     amount_cents INTEGER NOT NULL CHECK (amount_cents > 0),
+    refunded_cents INTEGER NOT NULL DEFAULT 0,
     status TEXT NOT NULL DEFAULT 'pending' CHECK (status IN ('pending', 'done', 'failed')),
     attempts INTEGER NOT NULL DEFAULT 0,
     last_error TEXT,

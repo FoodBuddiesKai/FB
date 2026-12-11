@@ -1,0 +1,30 @@
+# FoodBudies API on Cloudflare Workers. See ../docs/上架交接说明.md for setup.
+name = "foodbudies-api"
+main = "src/index.mjs"
+compatibility_date = "2026-11-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "foodbudies"
+database_id = "REPLACE_WITH_D1_DATABASE_ID"   # from: npx wrangler d1 create foodbudies
+migrations_dir = "migrations"
+
+[[r2_buckets]]
+binding = "MEDIA"
+bucket_name = "foodbudies-media"              # from: npx wrangler r2 bucket create foodbudies-media
+
+[triggers]
+crons = ["*/5 * * * *"]
+
+[vars]
+APPLE_BUNDLE_ID = "com.foodbudies.app"        # must match the iOS bundle identifier
+APPLE_TEAM_ID = "REPLACE_WITH_TEAM_ID"         # for Universal Links
+ADMIN_IDS = ""                                 # comma-separated user IDs that may post arrival notices and moderate
+SUPPORT_EMAIL = "support@example.com"
+APP_STORE_URL = "https://apps.apple.com/"
+DEV_LOGIN = "0"                                # never "1" in production
+
+# Secrets (set with `npx wrangler secret put NAME`, never commit them):
+#   STRIPE_SECRET_KEY        sk_test_... / sk_live_...
+#   STRIPE_PUBLISHABLE_KEY   pk_test_... / pk_live_...
+#   STRIPE_WEBHOOK_SECRET    whsec_...
