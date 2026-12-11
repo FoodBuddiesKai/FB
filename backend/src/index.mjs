@@ -27,7 +27,7 @@ async function route(request, env, ctx) {
   if (path === "/privacy") return privacyPage(env);
   if (path === "/terms") return termsPage(env);
   if (path === "/.well-known/apple-app-site-association") return appleAppSiteAssociation(env);
-  if (path.startsWith("/run/")) return invitePage(env, path.slice(5));
+  if (path.startsWith("/run/")) return invitePage(env, url.searchParams.get("day") || path.slice(5));
   if (path.startsWith("/media/")) return serveMedia(env, path.slice(7));
 
   if (!path.startsWith("/api/")) return error("not_found", 404);

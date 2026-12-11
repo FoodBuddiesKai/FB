@@ -1,0 +1,90 @@
+# Generate the Xcode project with:  brew install xcodegen && cd ios && xcodegen
+name: FoodBudies
+options:
+  bundleIdPrefix: com.foodbudies
+  deploymentTarget:
+    iOS: "16.0"
+  developmentLanguage: zh-Hans
+  createIntermediateGroups: true
+
+settings:
+  base:
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+    SWIFT_VERSION: "5.9"
+    DEVELOPMENT_TEAM: ""                     # ← your Apple Developer Team ID
+    # Change these three together with backend/wrangler.toml (APPLE_BUNDLE_ID) — see docs/上架交接说明.md
+    PRODUCT_BUNDLE_IDENTIFIER: com.foodbudies.app
+    FB_API_BASE_URL: https://foodbudies-api.example.workers.dev
+    FB_API_HOST: foodbudies-api.example.workers.dev
+
+packages:
+  FoodBudiesKit:
+    path: FoodBudiesKit
+  Stripe:
+    url: https://github.com/stripe/stripe-ios-spm
+    from: "24.0.0"
+
+targets:
+  FoodBudies:
+    type: application
+    platform: iOS
+    sources:
+      - path: FoodBudies
+    dependencies:
+      - package: FoodBudiesKit
+      - package: Stripe
+        product: StripePaymentSheet
+    info:
+      path: FoodBudies/Resources/Info.plist
+      properties:
+        CFBundleDisplayName: 饭搭子
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        CFBundleDevelopmentRegion: zh-Hans
+        CFBundleLocalizations: [zh-Hans, en]
+        UILaunchScreen:
+          UIColorName: AccentColor
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        UIRequiresFullScreen: true
+        ITSAppUsesNonExemptEncryption: false
+        FBAPIBaseURL: $(FB_API_BASE_URL)
+        CFBundleURLTypes:
+          - CFBundleURLName: com.foodbudies.invite
+            CFBundleURLSchemes: [foodbudies]
+        NSAppTransportSecurity:
+          NSAllowsLocalNetworking: true
+        NSCameraUsageDescription: 用于拍照发布到唠唠、闲置或提醒大厅。Used to take photos for posts and the reminder hall.
+        NSMicrophoneUsageDescription: 用于语音输入，转成文字后由你确认发送。Used for voice input that you review before sending.
+        NSSpeechRecognitionUsageDescription: 用于把语音转成文字草稿。Used to turn your voice into a text draft.
+        NSPhotoLibraryAddUsageDescription: 用于保存邀请二维码。Used to save the invite QR code.
+    entitlements:
+      path: FoodBudies/Resources/FoodBudies.entitlements
+      properties:
+        com.apple.developer.applesignin: [Default]
+        com.apple.developer.associated-domains: ["applinks:$(FB_API_HOST)"]
+    settings:
+      base:
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        TARGETED_DEVICE_FAMILY: "1"
+        CODE_SIGN_STYLE: Automatic
+        ENABLE_PREVIEWS: YES
+  FoodBudiesTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources: [FoodBudiesTests]
+    dependencies:
+      - target: FoodBudies
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+
+schemes:
+  FoodBudies:
+    build:
+      targets:
+        FoodBudies: all
+        FoodBudiesTests: [test]
+    test:
+      targets: [FoodBudiesTests]
