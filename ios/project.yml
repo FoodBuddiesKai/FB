@@ -15,8 +15,8 @@ settings:
     DEVELOPMENT_TEAM: ""                     # ← your Apple Developer Team ID
     # Change these three together with backend/wrangler.toml (APPLE_BUNDLE_ID) — see docs/上架交接说明.md
     PRODUCT_BUNDLE_IDENTIFIER: com.foodbudies.app
-    FB_API_BASE_URL: https://foodbudies-api.example.workers.dev
-    FB_API_HOST: foodbudies-api.example.workers.dev
+    FB_API_BASE_URL: https://foodbudies-api.foodbudies-api.workers.dev
+    FB_API_HOST: foodbudies-api.foodbudies-api.workers.dev
 
 packages:
   FoodBudiesKit:

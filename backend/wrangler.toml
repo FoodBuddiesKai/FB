@@ -6,7 +6,7 @@ compatibility_date = "2026-11-01"
 [[d1_databases]]
 binding = "DB"
 database_name = "foodbudies"
-database_id = "REPLACE_WITH_D1_DATABASE_ID"   # from: npx wrangler d1 create foodbudies
+database_id = "79995304-3dfc-4955-b44c-2794d457fa95"   # from: npx wrangler d1 create foodbudies
 migrations_dir = "migrations"
 
 # Optional: photos go to R2 when this binding exists, otherwise into the D1 `media` table.
